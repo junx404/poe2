@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoE2 Checklist</title>
+    <style>
+        :root {
+            /* Light Mode Variables */
+            --bg-color: #f5f5f5;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --card-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            --card-hover-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            --heading-color: #2c3e50;
+            --subheading-bg: #ecf0f1;
+            --subheading-border: #3498db;
+            --subheading-text: #2980b9;
+            --item-bg: #ffffff;
+            --item-hover-bg: #fafafa;
+            --border-color: #bdc3c7;
+            --warning-bg: #fff3cd;
+            --warning-border: #ffc107;
+            --choice-bg: #e8f4fd;
+            --choice-border: #3498db;
+            --reward-color: #27ae60;
+            --boss-color: #e74c3c;
+            --completed-text: #95a5a6;
+            --toggle-bg: #34495e;
+            --toggle-text: #fff;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Mode Variables */
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --card-bg: #2d2d2d;
+            --card-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            --card-hover-shadow: 0 4px 8px rgba(0,0,0,0.4);
+            --heading-color: #5dade2;
+            --subheading-bg: #34495e;
+            --subheading-border: #5dade2;
+            --subheading-text: #85c1e9;
+            --item-bg: #2d2d2d;
+            --item-hover-bg: #383838;
+            --border-color: #555;
+            --warning-bg: #4a3b00;
+            --warning-border: #f1c40f;
+            --choice-bg: #1e3a5f;
+            --choice-border: #5dade2;
+            --reward-color: #2ecc71;
+            --boss-color: #e74c3c;
+            --completed-text: #7f8c8d;
+            --toggle-bg: #f1c40f;
+            --toggle-text: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: var(--bg-color);
+        }
+        
+        /* Toggle Button Styles */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--toggle-bg);
+            color: var(--toggle-text);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+
+        h1 {
+            color: var(--heading-color);
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--subheading-border);
+        }
+        
+        h2 {
+            color: var(--subheading-text);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background-color: var(--subheading-bg);
+            border-left: 4px solid var(--subheading-border);
+        }
+        
+        ul {
+            margin-left: 0;
+            margin-bottom: 1rem;
+            list-style: none;
+        }
+        
+        li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            background: var(--item-bg);
+            padding: 0.8rem;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+
+        li:hover {
+            box-shadow: var(--card-hover-shadow);
+            background-color: var(--item-hover-bg);
+        }
+        
+        /* Checkbox Styling */
+        input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            margin-right: 15px;
+            margin-top: 4px;
+            cursor: pointer;
+            flex-shrink: 0;
+            position: relative;
+            background: var(--item-bg);
+            transition: all 0.2s;
+        }
+
+        input[type="checkbox"]:hover {
+            border-color: var(--subheading-border);
+        }
+
+        input[type="checkbox"]:checked {
+            background-color: #2ecc71;
+            border-color: #2ecc71;
+        }
+
+        input[type="checkbox"]:checked::after {
+            content: '✔';
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Completed Text Styling */
+        li.completed span {
+            text-decoration: line-through;
+            color: var(--completed-text);
+        }
+
+        li.completed .reward {
+            color: var(--completed-text);
+            font-weight: normal;
+        }
+
+        li.completed .boss {
+            color: var(--completed-text);
+            font-weight: normal;
+        }
+
+        .content-wrapper {
+            flex-grow: 1;
+        }
+        
+        .warning {
+            background-color: var(--warning-bg);
+            border-left: 4px solid var(--warning-border);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            font-size: 0.95em;
+            color: var(--text-color);
+        }
+        
+        .reward {
+            color: var(--reward-color);
+            font-weight: bold;
+        }
+        
+        .boss {
+            color: var(--boss-color);
+            font-weight: bold;
+        }
+        
+        .section {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .choice {
+            background-color: var(--choice-bg);
+            padding: 0.5rem 1rem;
+            margin: 0.5rem 0;
+            border-radius: 4px;
+            border-left: 3px solid var(--choice-border);
+            font-size: 0.95em;
+            color: var(--text-color);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--completed-text);
+            font-size: 0.9rem;
+        }
+
+        /* Nested lists for sub-quests */
+        ul ul {
+            margin-left: 2rem;
+            margin-top: 0.5rem;
+        }
+        
+        ul ul li {
+            background: var(--item-hover-bg);
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">
+        <span id="toggleIcon">🌙</span> <span id="toggleText">Dark Mode</span>
+    </button>
+
+    <h1>🎮 Path of Exile 2 - Campaign Checklist<br>NOT UPDATED FOR 0.5 YET</h1>
+    
+    <div class="section">
+        <h2>Act 1</h2>
+        <ul>
+            <li>
+                <input type="checkbox" id="act1-1">
+                <div class="content-wrapper">
+                    <strong>Clearfell</strong> - Kill <span class="boss">Beira Of The Rotten Pack</span> for <span class="reward">+10 to cold resistance</span>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act1-2">
+                <div class="content-wrapper">
+                    <strong>Hunting Grounds</strong> - Kill <span class="boss">Crowbell</span> for <span class="reward">+2 passive skill points</span>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act1-3">
+                <div class="content-wrapper">
+                    <strong>Freythorn</strong> - Kill <span class="boss">The King In The Mist</span> for <span class="reward">+30 spirit</span>.
+                    <ul>
+                        <li>
+                            <input type="checkbox" id="act1-3-sub">
+                            <span>Drops a guaranteed <strong>Uncut Spirit Gem</strong> on 1st kill.</span>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act1-4">
+                <div class="content-wrapper">
+                    <strong>Ogham Farmlands</strong> - Find <strong>Una's Lute</strong> and deliver it to Una for <span class="reward">+2 passive skill points</span>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act1-5">
+                <div class="content-wrapper">
+                    <strong>First character in league:</strong> Ogham Village - Find <strong>Smithing Tools</strong> and deliver them to Renly to unlock the <strong>Salvaging Bench</strong>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act1-6">
+                <div class="content-wrapper">
+                    <strong>Oghman Manor</strong> - Kill <span class="boss">Candlemass, The Living Rite</span> for <span class="reward">+20 maximum life</span>.
+                    <ul>
+                        <li>
+                            <input type="checkbox" id="act1-6-sub">
+                            <span>Wake him up by clicking on <strong>Psalm Of Madness</strong>.</span>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>Act 2</h2>
+        <ul>
+            <li>
+                <input type="checkbox" id="act2-1">
+                <div class="content-wrapper">
+                    <strong>Keth</strong> - Kill <span class="boss">Kabala, Constrictor Queen</span> for <span class="reward">+2 passive skill points</span>.
+                    <ul>
+                        <li>
+                            <input type="checkbox" id="act2-1-sub">
+                            <span>Find the <strong>Kabala Clan Relic</strong> by killing enemies required later in the Valley of The Titans.</span>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act2-2">
+                <div class="content-wrapper">
+                    <strong>The Bone Pits</strong> - Find the <strong>Sun Clan Relic</strong> by killing enemies required later in the Valley of The Titans.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act2-3">
+                <div class="content-wrapper">
+                    <strong>Valley Of The Titans</strong> - Deliver the Kabala and Sun Clan Relics to the altar and choose one out of the two special bonuses. Come back to the altar at any moment to swap between them.
+                    <div class="choice">30% increased Charm Charges gained, +1 increased Charm Slot.</div>
+                    <div class="choice">30% increased Charm Effect Duration, +1 increased Charm Slot.</div>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act2-4">
+                <div class="content-wrapper">
+                    <strong>Deshar</strong> - Find the <strong>Final Letter</strong> and deliver it to Shambrin for <span class="reward">+2 passive skill points</span>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act2-5">
+                <div class="content-wrapper">
+                    <strong>The Spires of Deshar</strong> - Find and click on the <strong>Sisters of Garukhan Shrine</strong> for <span class="reward">+10% lightning resistance</span>.
+                </div>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>Act 3</h2>
+        <ul>
+            <li>
+                <input type="checkbox" id="act3-1">
+                <div class="content-wrapper">
+                    <strong>Jungle Ruins</strong> - Kill <span class="boss">Mighty Silverfist</span> for <span class="reward">+2 passive skill points</span>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act3-2">
+                <div class="content-wrapper">
+                    <strong>The Azak Bog</strong> - Kill <span class="boss">Ignagduk, The Bog Witch</span> for <span class="reward">+30 spirit</span>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act3-3">
+                <div class="content-wrapper">
+                    <strong>The Venom Crypts</strong> - Find the <strong>Venom Vial</strong> and deliver it to Servi. Choose one out of three special bonuses.
+                    <div class="warning">⚠️ WARNING: You cannot change your choice later on!</div>
+                    <div class="choice">25% increased Stun Threshold.</div>
+                    <div class="choice">30% increased Elemental Ailment Threshold.</div>
+                    <div class="choice">25% increased Mana Regeneration Rate.</div>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act3-4">
+                <div class="content-wrapper">
+                    <strong>Jiquani's Machinarium</strong> - Kill <span class="boss">Blackjaw, The Remnant</span> for <span class="reward">+10 fire resistance</span>.
+                    <ul>
+                        <li>
+                            <input type="checkbox" id="act3-4-sub">
+                            <span>Deliver the <strong>Small Soul Core</strong> to one of the Stone Altars to open the entrance to the boss.</span>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act3-5">
+                <div class="content-wrapper">
+                    <strong>First character in league:</strong> The Molten Vault - Kill <span class="boss">Mektul, The Forgemaster</span> and talk to Oswald to unlock the <strong>Reforging Bench</strong>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act3-6">
+                <div class="content-wrapper">
+                    <strong>Aggorat</strong> - Kill enemies until you drop <strong>Sacrificial Heart</strong>. Sacrifice it at the altar for <span class="reward">+2 passive skill points</span>.
+                    <ul>
+                        <li>
+                            <input type="checkbox" id="act3-6-sub">
+                            <span>The Sacrificial Heart can also drop from enemies in Utzaal.</span>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>Act 4</h2>
+        <ul>
+            <li>
+                <input type="checkbox" id="act4-1">
+                <div class="content-wrapper">
+                    <strong>Whakapanu Island</strong>
+                    <ul>
+                        <li>
+                            <input type="checkbox" id="act4-1-sub">
+                            <span>Optional: <strong>Great White One</strong> on the Whakapanu Island rewards you with the <strong>Shark Fin</strong>. Bring it to the Kaimana for a choice between an Uncut Skill, Spirit or a Support Gem.</span>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act4-2">
+                <div class="content-wrapper">
+                    <strong>Singing Caverns</strong>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act4-3">
+                <div class="content-wrapper">
+                    <strong>Kedge Bay and Journey's End</strong> for <span class="reward">+2 passive skill points</span>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act4-4">
+                <div class="content-wrapper">
+                    <strong>Abandoned Prison</strong>
+                    <ul>
+                        <li>
+                            <input type="checkbox" id="act4-4-sub">
+                            <span>Find <strong>Goddess Of Justice</strong> and pick between one of the bonuses. Come back here at any moment to swap between them.
+                                <div class="choice">+30% Increased Mana recovery from flasks.</div>
+                                <div class="choice">+30% Increased Life recovery from flasks.</div>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act4-5">
+                <div class="content-wrapper">
+                    <strong>Solitary Confinement</strong>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act4-6">
+                <div class="content-wrapper">
+                    <strong>Shrike Island</strong>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act4-7">
+                <div class="content-wrapper">
+                    <strong>Eye of Hinekora</strong> - Pay your Respects at the Silent Hall for <span class="reward">+5% maximum mana</span>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act4-8">
+                <div class="content-wrapper">
+                    <strong>Halls of the Dead</strong> - Complete 3 Trials to obtain 3 different Tattoos. Each offers a choice between one of the attributes and one of the resistances.
+                    <div class="warning">⚠️ WARNING: You cannot change your choice later on!</div>
+                    <div class="choice"><strong>Tawhoa's Test</strong> - +5 dexterity or +5 lightning resistance.</div>
+                    <div class="choice"><strong>Tasalio's Test</strong> - +5 intelligence or +5 cold resistance.</div>
+                    <div class="choice"><strong>Ngamahu's Test</strong> - +5 strength or +5 fire resistance.</div>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act4-9">
+                <div class="content-wrapper">
+                    <strong>Trial Of The Ancestors</strong> - Kill <span class="boss">Yama The White</span> and Speak to Hinekora for <span class="reward">+2 passive skill points</span>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act4-10">
+                <div class="content-wrapper">
+                    <strong>Isle Of Kin</strong>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act4-11">
+                <div class="content-wrapper">
+                    <strong>Volcanic Warrens</strong>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act4-12">
+                <div class="content-wrapper">
+                    <strong>Arastas</strong>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act4-13">
+                <div class="content-wrapper">
+                    <strong>Ngakanu</strong>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="act4-14">
+                <div class="content-wrapper">
+                    <strong>Heart of the Tribe</strong>
+                </div>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>Interlude 1</h2>
+        <ul>
+            <li>
+                <input type="checkbox" id="int1-1">
+                <div class="content-wrapper">
+                    <strong>Wolvenhold</strong> - Kill <span class="boss">Oswin, The Dread Warden</span> for <span class="reward">+2 passive skill points</span>.
+                </div>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>Interlude 2</h2>
+        <ul>
+            <li>
+                <input type="checkbox" id="int2-1">
+                <div class="content-wrapper">
+                    Complete the quest <strong>Clearing The Way</strong> by killing <span class="boss">Akthi and Anundr</span> and talking to Risu for <span class="reward">+2 passive skill points</span>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="int2-2">
+                <div class="content-wrapper">
+                    <strong>The Khari Crossing</strong> - Enter the Skullmaw Stairway, find the Molten Shrine and use the Molten One's Gift for <span class="reward">+5% increased maximum life</span>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="int2-3">
+                <div class="content-wrapper">
+                    <strong>Qimah</strong> - Find <strong>The Seven Pillars</strong> and choose between 1 of the bonuses. Come back here at any moment to swap between them.
+                </div>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>Interlude 3</h2>
+        <ul>
+            <li>
+                <input type="checkbox" id="int3-1">
+                <div class="content-wrapper">
+                    <strong>Kriar Village</strong> - Kill <span class="boss">Lythara, The Wayward Spear</span> for <span class="reward">+40 Spirit</span>. At this point you should have a total of 100 Spirit.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="int3-2">
+                <div class="content-wrapper">
+                    <strong>Kriar Peaks</strong> - Find and talk to the <strong>Elder Madox</strong> for a free Unique Item.
+                    <div class="warning">⚠️ WARNING: You can choose only 1 of the presented items!</div>
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="int3-3">
+                <div class="content-wrapper">
+                    <strong>Howling Caves</strong> - Kill <span class="boss">The Abominable Yeti</span> for <span class="reward">+2 passive skill points</span>.
+                </div>
+            </li>
+            
+            <li>
+                <input type="checkbox" id="int3-4">
+                <div class="content-wrapper">
+                    Talk to <strong>The Hooded One</strong> in Kingsmarch after finishing the Interlude Acts to complete the quest <strong>Siege Of Oriath</strong>. This rewards you with <span class="reward">+2 passive skill points</span>.
+                </div>
+            </li>
+        </ul>
+    </div>
+    
+    <footer>
+        <p>Progress and theme preference are saved locally in your browser.</p>
+        <p>Disclaimer: The HTML code is slop.</p>
+    </footer>
+
+    <script>
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const toggleIcon = document.getElementById('toggleIcon');
+        const toggleText = document.getElementById('toggleText');
+        const htmlElement = document.documentElement;
+
+        // Check for saved theme preference or default to light mode
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-theme', savedTheme);
+        updateToggleButton(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateToggleButton(newTheme);
+        });
+
+        function updateToggleButton(theme) {
+            if (theme === 'dark') {
+                toggleIcon.textContent = '☀️';
+                toggleText.textContent = 'Light Mode';
+            } else {
+                toggleIcon.textContent = '🌙';
+                toggleText.textContent = 'Dark Mode';
+            }
+        }
+
+        // Progress Saving Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            
+            checkboxes.forEach(checkbox => {
+                // Load saved state
+                const savedState = localStorage.getItem(checkbox.id);
+                if (savedState === 'true') {
+                    checkbox.checked = true;
+                    checkbox.closest('li').classList.add('completed');
+                }
+
+                // Add click listener
+                checkbox.addEventListener('change', () => {
+                    const listItem = checkbox.closest('li');
+                    
+                    if (checkbox.checked) {
+                        listItem.classList.add('completed');
+                        localStorage.setItem(checkbox.id, 'true');
+                    } else {
+                        listItem.classList.remove('completed');
+                        localStorage.setItem(checkbox.id, 'false');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
